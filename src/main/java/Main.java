@@ -16,7 +16,7 @@ public class Main {
             }
         }
 
-        return "";
+        return null;
     }
     
     public static String type(String command) {
