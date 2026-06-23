@@ -53,8 +53,8 @@ public class Main {
             // Taking user input
             String input = scanner.nextLine();
 
-            String cmd = input.indexOf("") == -1 ? input : input.substring(0, input.indexOf(" "));
-            String rem = input.indexOf("") == -1 ? "" : input.substring(input.indexOf(" ") + 1);
+            String cmd = input.indexOf(" ") == -1 ? input : input.substring(0, input.indexOf(" "));
+            String rem = input.indexOf(" ") == -1 ? "" : input.substring(input.indexOf(" ") + 1);
 
             // Handles exit
             if (cmd.equals("exit")) {
