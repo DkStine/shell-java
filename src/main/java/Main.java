@@ -27,7 +27,7 @@ public class Main {
             return command + " is a shell builtin";
         }
 
-        String exePath = isExecutable(command);
+        String exePath = getExecutable(command);
         if (exePath != null) {
             return command + " is " + exePath;
         }
