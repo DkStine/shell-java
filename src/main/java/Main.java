@@ -59,9 +59,9 @@ public class Main {
             // Handles exit
             if (cmd.equals("exit")) {
                 break;
-            } else if (cmd.equals("echo ")) {
+            } else if (cmd.equals("echo")) {
                 System.out.println(rem);
-            } else if (cmd.equals("type ")) {
+            } else if (cmd.equals("type")) {
                 System.out.println(type(rem));
             } else if (getExecutable(cmd) != null) {
                 execute(input);
