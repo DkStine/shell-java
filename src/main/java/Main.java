@@ -37,8 +37,10 @@ public class Main {
 
     public static void execute(String input) {
         String[] inputArr = input.split(" ");
+        System.out.println("input Arr: " + inputArr);
 
         String exePath = isExecutable(inputArr[0]);
+        System.out.println("Exe path: " + exePath);
         if (exePath != null) {
             ProcessBuilder pb = new ProcessBuilder(inputArr);
 
