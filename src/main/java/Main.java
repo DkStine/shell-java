@@ -9,12 +9,18 @@ public class Main {
     
             // Taking user input
             String input = scanner.nextLine();
+
+            // Handles exit
             if (input.equals("exit")) break;
+
+            // Implements echo
+            if (input.startsWith("echo ")) {
+                System.out.println(input.substring(5));
+            } else {
+                // Printing command not found
+                System.out.println(input + ": command not found");
+            }
     
-            // Printing command not found
-            System.out.println(input + ": command not found");
         }
-
-
     }
 }
