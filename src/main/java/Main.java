@@ -8,8 +8,8 @@ public class Main {
         String pathValue = System.getenv("PATH");
         String[] pathDirs = pathValue.split(":");
         
-        for (int i = 0; i < pathDirs.length; i++) {
-            File file = new File(pathDirs[i], command);
+        for (String path: pathDirs) {
+            File file = new File(path, command);
 
             if (file.canExecute() && file.isFile()) {
                 return file.getAbsolutePath();
@@ -35,34 +35,11 @@ public class Main {
         return command + ": not found";
     }
 
-    public static void execute(String input) {
-        String[] inArr = input.split(" ");
-        String[] commArr = {inArr[0]};
-
-        String[] inputArr = new String[commArr.length + inArr.length];
-
-        System.arraycopy(commArr, 0, inputArr, 0, commArr.length);
-        System.arraycopy(inArr, 0, inputArr, commArr.length, inArr.length);
+    public static void execute(String input) throws IOException {
+        String[] inputArr = input.split(" ");
         
-        for (String arg: inputArr) {
-            System.out.print(arg + ", ");
-        }
-
-        String exePath = isExecutable(inputArr[0]);
-        System.out.println("Exe path: " + exePath);
-        if (exePath != null) {
-            ProcessBuilder pb = new ProcessBuilder(inputArr);
-
-            try {
-                Process process = pb.start();
-                int exitCode = process.waitFor();
-            System.out.println("Finished with exit code: " + exitCode);
-            } catch (IOException | InterruptedException e) {
-                e.printStackTrace();
-            }
-        } else {
-            System.out.println(input + ": command not found");
-        }
+        Process process = Runtime.getRuntime().exec(inputArr);
+        process.getInputStream().transferTo(System.out);
     }
     public static void main(String[] args) throws Exception {
         Scanner scanner = new Scanner(System.in);
@@ -73,17 +50,21 @@ public class Main {
             // Taking user input
             String input = scanner.nextLine();
 
-            // Handles exit
-            if (input.equals("exit")) break;
+            String cmd = input.indexOf("") == -1 ? input : input.substring(0, input.indexOf(" "));
+            String rem = input.indexOf("") == -1 ? "" : input.substring(input.indexOf(" ") + 1);
 
-            // Implements echo
-            if (input.startsWith("echo ")) {
+            // Handles exit
+            if (cmd.equals("exit")) {
+                break;
+            } else if (cmd.equals("echo ")) {
                 System.out.println(input.substring(5));
-            } else if (input.startsWith("type ")) {
+            } else if (cmd.equals("type ")) {
                 String command = input.substring(5);
                 System.out.println(type(command));
-            } else {
+            } else if (isExecutable(cmd) != null) {
                 execute(input);
+            } else {
+                System.out.println(cmd + ": command not found");
             }
     
         }
