@@ -3,7 +3,7 @@ import java.util.Arrays;
 import java.io.*;
 
 public class Main {
-    public static String isExecutable(String command) {
+    public static String getExecutable(String command) {
         // Obtain the path
         String pathValue = System.getenv("PATH");
         String[] pathDirs = pathValue.split(":");
@@ -35,11 +35,14 @@ public class Main {
         return command + ": not found";
     }
 
-    public static void execute(String input) throws IOException {
-        String[] inputArr = input.split(" ");
-        
-        Process process = Runtime.getRuntime().exec(inputArr);
-        process.getInputStream().transferTo(System.out);
+    public static void execute(String input) {
+        try {
+            Process process = Runtime.getRuntime().exec(input.split(" "));
+            process.getInputStream().transferTo(System.out);
+            
+        } catch (IOException e) {
+            e.getStackTrace();
+        }
     }
     public static void main(String[] args) throws Exception {
         Scanner scanner = new Scanner(System.in);
@@ -57,11 +60,10 @@ public class Main {
             if (cmd.equals("exit")) {
                 break;
             } else if (cmd.equals("echo ")) {
-                System.out.println(input.substring(5));
+                System.out.println(rem);
             } else if (cmd.equals("type ")) {
-                String command = input.substring(5);
-                System.out.println(type(command));
-            } else if (isExecutable(cmd) != null) {
+                System.out.println(type(rem));
+            } else if (getExecutable(cmd) != null) {
                 execute(input);
             } else {
                 System.out.println(cmd + ": command not found");
