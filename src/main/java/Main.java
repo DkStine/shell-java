@@ -3,27 +3,53 @@ import java.util.Arrays;
 import java.io.*;
 
 public class Main {
-    public static String type(String command) {
-        String[] builtinCommandStrings = {"type", "echo", "exit"};
-
+    public static String isExecutable(String command) {
         // Obtain the path
         String pathValue = System.getenv("PATH");
         String[] pathDirs = pathValue.split(":");
+        
+        for (int i = 0; i < pathDirs.length; i++) {
+            File file = new File(pathDirs[i], command);
+
+            if (file.canExecute() && file.isFile()) {
+                return file.getAbsolutePath();
+            }
+        }
+
+        return "";
+    }
+    
+    public static String type(String command) {
+        String[] builtinCommandStrings = {"type", "echo", "exit"};
 
         // Check if command is builtin and print
         if (Arrays.asList(builtinCommandStrings).contains(command)) {
             return command + " is a shell builtin";
         }
 
-        for (int i = 0; i < pathDirs.length; i++) {
-            File file = new File(pathDirs[i], command);
-
-            if (file.canExecute() && file.isFile()) {
-                return command + " is " + file.getAbsolutePath();
-            }
+        String exePath = isExecutable(command);
+        if (exePath != null) {
+            return command + " is " + exePath;
         }
 
         return command + ": not found";
+    }
+
+    public static void execute(String input) {
+        String[] inputArr = input.split(" ");
+
+        String exePath = isExecutable(inputArr[0]);
+        if (exePath != null) {
+            ProcessBuilder pb = new ProcessBuilder(inputArr);
+
+            try {
+                Process process = pb.start();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        } else {
+            System.out.println(input + ": command not found");
+        }
     }
     public static void main(String[] args) throws Exception {
         Scanner scanner = new Scanner(System.in);
@@ -44,8 +70,7 @@ public class Main {
                 String command = input.substring(5);
                 System.out.println(type(command));
             } else {
-                // Printing command not found
-                System.out.println(input + ": command not found");
+                execute(input);
             }
     
         }
