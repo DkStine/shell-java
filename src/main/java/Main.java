@@ -3,15 +3,16 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) throws Exception {
         Scanner scanner = new Scanner(System.in);
-        
+
         while (true) {
             System.out.print("$ ");
     
             // Taking user input
-            String command = scanner.nextLine();
+            String input = scanner.nextLine();
+            if (input.equals("exit")) break;
     
             // Printing command not found
-            System.out.println(command + ": command not found");
+            System.out.println(input + ": command not found");
         }
 
 
