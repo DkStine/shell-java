@@ -35,6 +35,7 @@ public class Main {
                     // Checking the directories in PATH to find executable
                     for (String strPath : paths) {
                         Path path = Paths.get(strPath);
+                        System.out.println(path);
                         try (DirectoryStream<Path> stream = Files.newDirectoryStream(path, globPattern)) {
                             for (Path file: stream) {
                                 if (Files.isExecutable(file)) {
