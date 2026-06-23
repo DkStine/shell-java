@@ -37,7 +37,10 @@ public class Main {
 
     public static void execute(String input) {
         String[] inputArr = input.split(" ");
-        System.out.println("input Arr: " + inputArr);
+        
+        for (String arg: inputArr) {
+            System.out.print(arg + ", ");
+        }
 
         String exePath = isExecutable(inputArr[0]);
         System.out.println("Exe path: " + exePath);
@@ -46,7 +49,9 @@ public class Main {
 
             try {
                 Process process = pb.start();
-            } catch (IOException e) {
+                int exitCode = process.waitFor();
+            System.out.println("Finished with exit code: " + exitCode);
+            } catch (IOException | InterruptedException e) {
                 e.printStackTrace();
             }
         } else {
