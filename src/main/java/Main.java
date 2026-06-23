@@ -36,7 +36,13 @@ public class Main {
     }
 
     public static void execute(String input) {
-        String[] inputArr = input.split(" ");
+        String[] inArr = input.split(" ");
+        String[] commArr = {inArr[0]};
+
+        String[] inputArr = new String[commArr.length + inArr.length];
+
+        System.arraycopy(commArr, 0, inputArr, 0, commArr.length);
+        System.arraycopy(inArr, 0, inputArr, commArr.length, inArr.length);
         
         for (String arg: inputArr) {
             System.out.print(arg + ", ");
