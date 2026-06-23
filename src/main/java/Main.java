@@ -26,7 +26,7 @@ public class Main {
                     System.out.println(input.substring(5) + " is a shell builtin");
                 } else {
                     // Printing command not found
-                    System.out.println(input.substring(5) + ": command not found");
+                    System.out.println(input.substring(5) + ": not found");
                 }
 
             } else {
